@@ -63,6 +63,9 @@
     const uid = user?.userId || user?.user_id;
 
     const v = x => x ?? '-';
+    const time = x => x ? x.slice(11, 16) : '-';
+    // API は UTC で返すため、日本時間の日付に直して表示する
+    const day = x => x ? new Date(x).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }) : '-';
 
     const leaveType = {
       PAID: '有給休暇',
@@ -86,10 +89,10 @@
                     <td>${x.employee_code}</td>
                     <td>${x.name}</td>
                     <td>${v(x.dept_name)}</td>
-                    <td>${v(x.clock_in)}</td>
-                    <td>${v(x.break_start)}</td>
-                    <td>${v(x.break_end)}</td>
-                    <td>${v(x.clock_out)}</td>
+                    <td>${time(x.clock_in)}</td>
+                    <td>${time(x.break_start)}</td>
+                    <td>${time(x.break_end)}</td>
+                    <td>${time(x.clock_out)}</td>
                     <td>${x.total_work_hours ?? 0} h</td>
                 </tr>
             `).join('')
@@ -114,7 +117,7 @@
                         ${leaveType[x.leave_type] || x.leave_type}
                     </td>
                     <td>
-                        ${x.start_date} ～ ${x.end_date}
+                        ${day(x.start_date)} ～ ${day(x.end_date)}
                     </td>
                     <td>${x.days_count}日</td>
                     <td>${v(x.reason)}</td>
