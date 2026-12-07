@@ -8,6 +8,7 @@ Excel で管理していた勤怠を Web に置き換える、という想定で
 
 | | |
 |---|---|
+| **練習した技術** | REST API、JPA、権限ごとのアクセス制御、時間の集計 |
 | **期間** | 2026.07 〜 2026.09 ／ 2026.11 権限チェックを追加 |
 | **人数** | 1名（社内の個人開発課題） |
 | **技術** | Java 17, Spring Boot, Spring Data JPA, MySQL, HTML / CSS / JavaScript |
@@ -62,6 +63,7 @@ http://localhost:8080/login.html
 
 | | |
 |---|---|
+| **연습한 기술** | REST API, JPA, 권한별 접근 제어, 시간 집계 |
 | **기간** | 2026.07 ~ 2026.09 / 2026.11 권한 검사 추가 |
 | **인원** | 1명 (사내 개인 개발 과제) |
 | **기술** | Java 17, Spring Boot, Spring Data JPA, MySQL, HTML / CSS / JavaScript |
